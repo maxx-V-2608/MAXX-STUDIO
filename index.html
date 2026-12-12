@@ -3,108 +3,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maxx AI Studio</title>
+<meta name="theme-color" content="#080b16">
+<title>MAXX AI STUDIO</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;background:#080b14;color:white;
- font-family:Arial,sans-serif;padding:20px;
+ background:#080b16;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-header{text-align:center;padding:25px 5px}
-h1{font-size:32px;color:#9b8cff;margin:5px}
-header p{color:#aaa}
-.container{
- max-width:650px;margin:auto;
- background:#121827;padding:22px;
- border:1px solid #29334b;border-radius:18px;
+
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #252b40;
 }
-h2{font-size:20px}
-label{display:block;margin:18px 0 8px;color:#ccc}
+
+.logo{
+ font-size:22px;
+ font-weight:900;
+ color:#a78bfa;
+ letter-spacing:1px;
+}
+
+.tag{
+ font-size:11px;
+ color:#b9a8ff;
+ border:1px solid #6550a8;
+ padding:7px 10px;
+ border-radius:20px;
+}
+
+main{
+ max-width:850px;
+ margin:auto;
+ padding:22px 16px;
+}
+
+.hero{
+ text-align:center;
+ padding:30px 10px;
+}
+
+.hero h1{
+ font-size:34px;
+ margin-bottom:12px;
+ background:linear-gradient(90deg,#a78bfa,#ec8cff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero p{color:#9ca3b8;font-size:14px}
+
+.panel{
+ background:#11182a;
+ border:1px solid #28324b;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:20px;
+}
+
+.panel h2{
+ font-size:19px;
+ margin-bottom:18px;
+}
+
+label{
+ display:block;
+ color:#c7c9d5;
+ font-size:13px;
+ margin:16px 0 9px;
+}
+
 textarea,select{
- width:100%;padding:14px;border-radius:10px;
- background:#080e1b;color:white;
- border:1px solid #39445e;font-size:15px;
+ width:100%;
+ background:#080e1d;
+ border:1px solid #35405c;
+ border-radius:10px;
+ color:white;
+ padding:14px;
+ font-size:15px;
+ outline:none;
 }
-textarea{height:125px;resize:vertical}
-button{
- width:100%;padding:16px;margin-top:22px;
- border:0;border-radius:12px;
- background:linear-gradient(90deg,#7657ff,#bd55e9);
- color:white;font-size:17px;font-weight:bold;
+
+textarea{
+ min-height:135px;
+ resize:vertical;
+ line-height:1.5;
 }
-button:disabled{opacity:.6}
-#status{color:#b9a8ff;text-align:center;margin-top:18px}
-video{width:100%;margin-top:20px;border-radius:12px}
-footer{text-align:center;color:#777;margin:25px}
+
+textarea:focus,select:focus{
+ border-color:#9b80ff;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.generate{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:12px;
+ margin-top:22px;
+ background:linear-gradient(90deg,#7055ff,#bc54ed);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.generate:active{opacity:.8}
+
+.note{
+ color:#929bb0;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:14px;
+}
+
+.status{
+ background:#0a1020;
+ border:1px solid #303b57;
+ border-radius:12px;
+ padding:15px;
+ margin-top:18px;
+ color:#c4b5fd;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.preview{
+ height:190px;
+ background:#080e1b;
+ border:1px dashed #46516c;
+ border-radius:14px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#78839b;
+ margin-top:12px;
+ padding:15px;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.feature{
+ background:#151d31;
+ border:1px solid #29344e;
+ border-radius:12px;
+ padding:16px;
+}
+
+.feature b{
+ display:block;
+ margin-bottom:7px;
+ color:#c4b5fd;
+}
+
+.feature span{
+ font-size:12px;
+ color:#9ca3b8;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#6e7890;
+ font-size:12px;
+}
+
+@media(max-width:480px){
+ .hero h1{font-size:29px}
+ .grid{grid-template-columns:1fr}
+ main{padding:15px 12px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>MAXX AI STUDIO</h1>
-<p>Imagine It. Create It. Experience It.</p>
+ <div class="logo">MAXX AI STUDIO</div>
+ <div class="tag">FREE PROJECT</div>
 </header>
 
-<div class="container">
-<h2>🎬 Text to Video AI</h2>
+<main>
 
-<label>Enter Your Video Prompt</label>
-<textarea id="prompt" placeholder="Describe your dream video..."></textarea>
+<section class="hero">
+ <h1>Create Beyond Limits</h1>
+ <p>Turn your imagination into cinematic AI videos.</p>
+</section>
 
-<label>Video Style</label>
-<select id="style">
-<option>Cinematic</option>
-<option>Realistic</option>
-<option>Anime</option>
-<option>Fantasy</option>
-<option>Documentary</option>
-</select>
+<section class="panel">
+ <h2>🎬 Text To Video</h2>
 
-<label>Aspect Ratio</label>
-<select id="ratio">
-<option value="9:16">9:16 - Instagram Reels</option>
-<option value="16:9">16:9 - YouTube</option>
-<option value="1:1">1:1 - Square</option>
-</select>
+ <label for="prompt">Describe Your Video</label>
+ <textarea id="prompt"
+ placeholder="Example: A cinematic scene of a sports car driving through a futuristic city at night..."></textarea>
 
-<label>Duration</label>
-<select id="duration">
-<option value="5">5 Seconds</option>
-<option value="10">10 Seconds</option>
-</select>
+ <div class="grid">
+  <div>
+   <label for="style">Video Style</label>
+   <select id="style">
+    <option value="Cinematic">Cinematic</option>
+    <option value="Realistic">Realistic</option>
+    <option value="Anime">Anime</option>
+    <option value="Fantasy">Fantasy</option>
+    <option value="Documentary">Documentary</option>
+   </select>
+  </div>
 
-<button id="generate" onclick="generateVideo()">
-Generate Video ✨
-</button>
+  <div>
+   <label for="ratio">Aspect Ratio</label>
+   <select id="ratio">
+    <option value="9:16">9:16 Reels</option>
+    <option value="16:9">16:9 YouTube</option>
+    <option value="1:1">1:1 Square</option>
+   </select>
+  </div>
 
-<p id="status">Ready to create your imagination.</p>
+  <div>
+   <label for="duration">Duration</label>
+   <select id="duration">
+    <option value="5">5 Seconds</option>
+    <option value="10">10 Seconds</option>
+   </select>
+  </div>
 
-<div id="result"></div>
-</div>
+  <div>
+   <label for="quality">Quality</label>
+   <select id="quality">
+    <option value="Standard">Standard</option>
+    <option value="HD">HD (if supported)</option>
+   </select>
+  </div>
+ </div>
 
-<footer>© 2026 Maxx AI Studio</footer>
+ <button class="generate" id="generateBtn"
+ onclick="generateVideo()">
+ ✨ Generate AI Video
+ </button>
+
+ <div class="status" id="status">
+ 🟢 Studio ready. Enter a prompt to begin.
+ </div>
+
+ <p class="note">
+ AI generation service is not connected yet.
+ Your prompt will not be sent to an AI service until
+ we connect a verified free API.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>🎥 Video Preview</h2>
+ <div class="preview" id="preview">
+  <div>
+   <div style="font-size:35px">▶</div>
+   <p>Your generated video will appear here.</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>⚡ Studio Features</h2>
+ <div class="features">
+  <div class="feature">
+   <b>🎬 Text To Video</b>
+   <span>Generate videos from prompts</span>
+  </div>
+  <div class="feature">
+   <b>🎨 Multiple Styles</b>
+   <span>Cinematic, Anime and more</span>
+  </div>
+  <div class="feature">
+   <b>📱 Multiple Ratios</b>
+   <span>Reels, YouTube and Square</span>
+  </div>
+  <div class="feature">
+   <b>⬇️ Video Download</b>
+   <span>Download generated videos</span>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ MAXX AI STUDIO © 2026
+ <p style="margin-top:7px">Built with creativity.</p>
+</footer>
 
 <script>
-async function generateVideo(){
+function generateVideo(){
+
  const prompt=document.getElementById("prompt").value.trim();
  const status=document.getElementById("status");
- const button=document.getElementById("generate");
 
  if(!prompt){
-  status.textContent="Please enter a video prompt.";
+  status.textContent="⚠️ Please enter your video prompt first.";
   return;
  }
 
- status.textContent="AI video generation API not connected yet.";
- button.disabled=true;
+ const settings={
+  prompt:prompt,
+  style:document.getElementById("style").value,
+  ratio:document.getElementById("ratio").value,
+  duration:document.getElementById("duration").value,
+  quality:document.getElementById("quality").value
+ };
 
- // Backend/API connection will be added next.
- // Never place secret API keys in this file.
+ status.textContent=
+ "Your settings are ready. AI video API is not connected yet. We will connect a verified free service next.";
 
- setTimeout(()=>{
-  status.textContent="Frontend ready! Connect an AI video API to generate videos.";
-  button.disabled=false;
- },1000);
+ console.log("Video settings:",settings);
 }
 </script>
 
