@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxx AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b14;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:25px 5px}
+h1{font-size:32px;color:#9b8cff;margin:5px}
+header p{color:#aaa}
+.container{
+ max-width:650px;margin:auto;
+ background:#121827;padding:22px;
+ border:1px solid #29334b;border-radius:18px;
+}
+h2{font-size:20px}
+label{display:block;margin:18px 0 8px;color:#ccc}
+textarea,select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#080e1b;color:white;
+ border:1px solid #39445e;font-size:15px;
+}
+textarea{height:125px;resize:vertical}
+button{
+ width:100%;padding:16px;margin-top:22px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#7657ff,#bd55e9);
+ color:white;font-size:17px;font-weight:bold;
+}
+button:disabled{opacity:.6}
+#status{color:#b9a8ff;text-align:center;margin-top:18px}
+video{width:100%;margin-top:20px;border-radius:12px}
+footer{text-align:center;color:#777;margin:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MAXX AI STUDIO</h1>
+<p>Imagine It. Create It. Experience It.</p>
+</header>
+
+<div class="container">
+<h2>🎬 Text to Video AI</h2>
+
+<label>Enter Your Video Prompt</label>
+<textarea id="prompt" placeholder="Describe your dream video..."></textarea>
+
+<label>Video Style</label>
+<select id="style">
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Anime</option>
+<option>Fantasy</option>
+<option>Documentary</option>
+</select>
+
+<label>Aspect Ratio</label>
+<select id="ratio">
+<option value="9:16">9:16 - Instagram Reels</option>
+<option value="16:9">16:9 - YouTube</option>
+<option value="1:1">1:1 - Square</option>
+</select>
+
+<label>Duration</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+</select>
+
+<button id="generate" onclick="generateVideo()">
+Generate Video ✨
+</button>
+
+<p id="status">Ready to create your imagination.</p>
+
+<div id="result"></div>
+</div>
+
+<footer>© 2026 Maxx AI Studio</footer>
+
+<script>
+async function generateVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const status=document.getElementById("status");
+ const button=document.getElementById("generate");
+
+ if(!prompt){
+  status.textContent="Please enter a video prompt.";
+  return;
+ }
+
+ status.textContent="AI video generation API not connected yet.";
+ button.disabled=true;
+
+ // Backend/API connection will be added next.
+ // Never place secret API keys in this file.
+
+ setTimeout(()=>{
+  status.textContent="Frontend ready! Connect an AI video API to generate videos.";
+  button.disabled=false;
+ },1000);
+}
+</script>
+
+</body>
+</html>
